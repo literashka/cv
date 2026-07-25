@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aidana Kazbekova — SOC Analyst</title>
+<meta name="description" content="Aidana Kazbekova — Cybersecurity student &amp; SOC Analyst. Splunk, Wazuh, ELK Stack, MITRE ATT&CK, incident triage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FCF7FE;
+    --surface:#FFFFFF;
+    --rose:#F7B8D6;
+    --rose-strong:#EC6EAE;
+    --violet:#B99CF2;
+    --violet-strong:#7C4DD6;
+    --plum:#4A2C6B;
+    --ink:#2E1F3E;
+    --muted:#6E5C82;
+    --border: rgba(124,77,214,0.16);
+    --shadow: 0 20px 60px -20px rgba(124,77,214,0.25);
+    --shadow-sm: 0 10px 30px -12px rgba(124,77,214,0.22);
+    --radius: 24px;
+    --maxw: 1100px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Plus Jakarta Sans', system-ui, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    color:var(--plum);
+    margin:0;
+    letter-spacing:-0.02em;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  ::selection{ background:var(--rose); color:var(--plum); }
+
+  :focus-visible{
+    outline:2px solid var(--violet-strong);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  section{ padding:96px 0; position:relative; }
+  @media (max-width:720px){ section{ padding:64px 0; } }
+
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:0.78rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--violet-strong);
+    font-weight:700;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px; height:1px;
+    background:linear-gradient(90deg,var(--rose-strong),var(--violet-strong));
+  }
+
+  /* ---------- NAV ---------- */
+  .site-nav{
+    position:sticky; top:0; z-index:100;
+    background:rgba(252,247,254,0.72);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease, box-shadow .3s ease;
+  }
+  .site-nav.scrolled{
+    border-bottom-color:var(--border);
+    box-shadow:0 8px 24px -18px rgba(124,77,214,0.35);
+  }
+  .nav-inner{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:14px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.05rem;
+    color:var(--plum);
+  }
+  .brand .mono{
+    width:34px; height:34px; border-radius:50%;
+    display:grid; place-items:center;
+    background:linear-gradient(135deg,var(--rose-strong),var(--violet-strong));
+    color:#fff; font-size:0.85rem; font-weight:700;
+    letter-spacing:0;
+  }
+  .nav-links{ display:flex; align-items:center; gap:28px; }
+  .nav-links a{
+    font-size:0.92rem; font-weight:600; color:var(--ink);
+    position:relative; padding:4px 0;
+  }
+  .nav-links a:not(.pill)::after{
+    content:""; position:absolute; left:0; bottom:-2px;
+    width:0; height:2px;
+    background:linear-gradient(90deg,var(--rose-strong),var(--violet-strong));
+    transition:width .25s ease;
+  }
+  .nav-links a:not(.pill):hover::after{ width:100%; }
+  .nav-toggle{ display:none; background:none; border:none; cursor:pointer; padding:6px; }
+  .nav-toggle span{ display:block; width:22px; height:2px; background:var(--plum); margin:5px 0; border-radius:2px; }
+
+  /* ---------- BUTTONS / CHIPS ---------- */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center;
+    gap:8px;
+    padding:13px 26px;
+    border-radius:100px;
+    font-weight:700;
+    font-size:0.92rem;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:linear-gradient(120deg,var(--rose-strong),var(--violet-strong));
+    color:#fff;
+    box-shadow:var(--shadow-sm);
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 16px 32px -12px rgba(124,77,214,0.45); }
+  .btn-outline{
+    position:relative;
+    color:var(--plum);
+    background:var(--surface);
+    border:1px solid transparent;
+    background-clip:padding-box;
+  }
+  .btn-outline::before{
+    content:""; position:absolute; inset:0; border-radius:100px; padding:1px;
+    background:linear-gradient(120deg,var(--rose-strong),var(--violet-strong));
+    -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude;
+    pointer-events:none;
+  }
+  .btn-outline:hover{ transform:translateY(-2px); }
+  .pill{
+    padding:9px 18px; font-size:0.85rem;
+  }
+
+  .chip{
+    display:inline-flex; align-items:center;
+    font-size:0.82rem; font-weight:600;
+    padding:8px 15px;
+    border-radius:100px;
+    background:rgba(185,156,242,0.12);
+    color:var(--plum);
+    border:1px solid var(--border);
+  }
+
+  .glass{
+    background:rgba(255,255,255,0.72);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow-sm);
+  }
+
+  /* ---------- REVEAL ---------- */
+  [data-reveal]{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);
+  }
+  [data-reveal].in{ opacity:1; transform:none; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding-top:64px;
+    overflow:hidden;
+  }
+  .hero-mesh{
+    position:absolute; inset:0; z-index:-1;
+    background:
+      radial-gradient(650px 500px at 85% 10%, rgba(185,156,242,0.35), transparent 60%),
+      radial-gradient(600px 460px at 10% 25%, rgba(247,184,214,0.4), transparent 60%),
+      radial-gradient(900px 700px at 50% 100%, rgba(255,255,255,0.9), transparent 70%);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.85fr;
+    gap:48px;
+    align-items:center;
+  }
+  @media (max-width:880px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero-portrait{ order:-1; max-width:280px; margin:0 auto; }
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 6vw, 4.8rem);
+    line-height:0.98;
+    font-weight:600;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:450;
+    background:linear-gradient(120deg,var(--rose-strong),var(--violet-strong));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero-role{
+    font-size:1.15rem; font-weight:600; color:var(--muted);
+    margin-top:14px;
+  }
+  .hero-role .sep{ color:var(--rose-strong); margin:0 8px; }
+  .hero p.lede{
+    margin-top:22px;
+    font-size:1.05rem;
+    line-height:1.65;
+    color:var(--muted);
+    max-width:52ch;
+  }
+  .hero-actions{ display:flex; gap:14px; margin-top:32px; flex-wrap:wrap; }
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:10px;
+    margin-top:28px;
+  }
+  .hero-meta a, .hero-meta span{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:0.85rem; color:var(--muted); font-weight:600;
+  }
+  .hero-meta svg{ width:15px; height:15px; flex-shrink:0; }
+  .hero-meta a:hover{ color:var(--violet-strong); }
+
+  .hero-portrait{
+    position:relative;
+    aspect-ratio:1/1.05;
+    border-radius:40% 60% 55% 45% / 50% 45% 55% 50%;
+    overflow:hidden;
+    isolation:isolate;
+  }
+  .hero-portrait::before{
+    content:"";
+    position:absolute; inset:-18%;
+    background:radial-gradient(circle at 30% 20%, rgba(247,184,214,0.7), transparent 55%),
+               radial-gradient(circle at 75% 75%, rgba(185,156,242,0.65), transparent 55%);
+    z-index:-1;
+    animation:float 8s ease-in-out infinite;
+    filter:blur(6px);
+  }
+  .hero-portrait img{
+    width:100%; height:100%; object-fit:cover;
+    border-radius:inherit;
+    border:5px solid rgba(255,255,255,0.8);
+  }
+  .hero-portrait .ring{
+    position:absolute; inset:-10px;
+    border-radius:inherit;
+    border:1px dashed rgba(124,77,214,0.35);
+    animation:spin 40s linear infinite;
+  }
+  @keyframes float{
+    0%,100%{ transform:translateY(0) scale(1); }
+    50%{ transform:translateY(-14px) scale(1.03); }
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+
+  /* signature: faint SOC log-stream watermark drifting behind portrait */
+  .log-stream{
+    position:absolute;
+    top:6%; right:-6%;
+    width:230px;
+    font-family:'Plus Jakarta Sans', monospace;
+    font-size:0.68rem;
+    line-height:1.9;
+    color:var(--violet-strong);
+    opacity:0.16;
+    white-space:nowrap;
+    pointer-events:none;
+    z-index:-2;
+    animation:drift 14s ease-in-out infinite;
+  }
+  @keyframes drift{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(10px); }
+  }
+  @media (max-width:880px){ .log-stream{ display:none; } }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.8fr 1.2fr;
+    gap:56px;
+  }
+  @media (max-width:820px){ .about-grid{ grid-template-columns:1fr; gap:28px; } }
+  .about-grid h2{ font-size:2rem; }
+  .about-copy p{
+    color:var(--muted); line-height:1.75; font-size:1.02rem;
+    margin:0 0 16px;
+  }
+  .skills-block{ margin-top:36px; }
+  .skills-cat{ margin-bottom:22px; }
+  .skills-cat h4{
+    font-size:0.82rem; text-transform:uppercase; letter-spacing:0.1em;
+    color:var(--plum); font-weight:800; margin:0 0 10px;
+  }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:8px; }
+
+  /* ---------- EXPERIENCE ---------- */
+  .timeline{ position:relative; margin-top:48px; padding-left:32px; }
+  .timeline::before{
+    content:""; position:absolute; left:5px; top:6px; bottom:6px; width:2px;
+    background:linear-gradient(180deg,var(--rose-strong),var(--violet-strong));
+    opacity:0.35;
+  }
+  .t-item{ position:relative; padding-bottom:44px; }
+  .t-item:last-child{ padding-bottom:0; }
+  .t-dot{
+    position:absolute; left:-32px; top:6px;
+    width:12px; height:12px; border-radius:50%;
+    background:var(--rose-strong);
+    box-shadow:0 0 0 4px rgba(247,184,214,0.35);
+  }
+  .t-item:nth-child(even) .t-dot{ background:var(--violet-strong); box-shadow:0 0 0 4px rgba(185,156,242,0.35); }
+  .t-head{
+    display:flex; flex-wrap:wrap; align-items:baseline; gap:10px 16px;
+    margin-bottom:6px;
+  }
+  .t-head h3{ font-size:1.3rem; font-weight:600; }
+  .t-company{ color:var(--rose-strong); font-weight:700; font-size:0.95rem; }
+  .t-dates{
+    margin-left:auto;
+    font-size:0.8rem; color:var(--muted); font-weight:600;
+    white-space:nowrap;
+  }
+  .t-item ul{ margin:10px 0 0; padding-left:20px; color:var(--muted); line-height:1.65; }
+  .t-item li{ margin-bottom:4px; }
+
+  /* ---------- WORK / FEATURED ---------- */
+  .work-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:28px;
+    margin-top:44px;
+  }
+  @media (max-width:820px){ .work-grid{ grid-template-columns:1fr; } }
+  .work-card{
+    padding:32px;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .work-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow); }
+  .work-card .tag{
+    display:inline-block; font-size:0.72rem; font-weight:800;
+    text-transform:uppercase; letter-spacing:0.08em;
+    padding:5px 12px; border-radius:100px; margin-bottom:16px;
+    color:#fff;
+  }
+  .work-card.rose .tag{ background:linear-gradient(120deg,var(--rose-strong),#f295c4); }
+  .work-card.violet .tag{ background:linear-gradient(120deg,var(--violet-strong),#a37de8); }
+  .work-card h3{ font-size:1.4rem; margin-bottom:4px; }
+  .work-card .role{ color:var(--muted); font-weight:600; font-size:0.92rem; margin-bottom:14px; }
+  .work-card .outcome{
+    display:flex; align-items:flex-start; gap:10px;
+    background:rgba(124,77,214,0.06);
+    border-radius:14px; padding:12px 14px;
+    font-size:0.88rem; color:var(--plum); font-weight:600;
+    margin-bottom:16px; line-height:1.5;
+  }
+  .work-card p.desc{ color:var(--muted); line-height:1.65; font-size:0.95rem; margin-bottom:18px; }
+  .work-card .chip-row{ margin-bottom:20px; }
+  .work-card .view-link{
+    font-weight:700; font-size:0.88rem; color:var(--violet-strong);
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  .work-card .view-link svg{ width:14px; height:14px; transition:transform .2s ease; }
+  .work-card .view-link:hover svg{ transform:translate(3px,-3px); }
+
+  .other-projects{
+    margin-top:28px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  @media (max-width:900px){ .other-projects{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:600px){ .other-projects{ grid-template-columns:1fr; } }
+  .op-card{ padding:22px; }
+  .op-card h4{ font-size:1.02rem; font-family:'Fraunces',serif; color:var(--plum); margin-bottom:8px; font-weight:600; }
+  .op-card p{ font-size:0.88rem; color:var(--muted); line-height:1.55; margin:0 0 12px; }
+
+  /* ---------- CONTACT ---------- */
+  .contact-card{
+    padding:48px;
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:48px;
+  }
+  @media (max-width:820px){ .contact-card{ grid-template-columns:1fr; padding:32px 24px; gap:32px; } }
+  .contact-info h2{ font-size:2rem; margin-bottom:14px; }
+  .contact-info p{ color:var(--muted); line-height:1.65; margin-bottom:28px; }
+  .contact-list{ display:flex; flex-direction:column; gap:16px; }
+  .contact-list a{
+    display:flex; align-items:center; gap:12px;
+    font-weight:600; font-size:0.95rem;
+  }
+  .contact-list .ic{
+    width:38px; height:38px; border-radius:50%;
+    display:grid; place-items:center;
+    background:rgba(185,156,242,0.14);
+    flex-shrink:0;
+  }
+  .contact-list .ic svg{ width:17px; height:17px; color:var(--violet-strong); }
+  .contact-list a:hover{ color:var(--violet-strong); }
+
+  .form-field{ margin-bottom:18px; }
+  .form-field label{
+    display:block; font-size:0.82rem; font-weight:700;
+    color:var(--plum); margin-bottom:7px;
+  }
+  .form-field input, .form-field textarea{
+    width:100%;
+    font-family:inherit; font-size:0.95rem; color:var(--ink);
+    padding:13px 16px;
+    border-radius:14px;
+    border:1px solid var(--border);
+    background:#fff;
+    resize:vertical;
+    transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  .form-field input:focus, .form-field textarea:focus{
+    outline:none;
+    border-color:var(--violet-strong);
+    box-shadow:0 0 0 3px rgba(185,156,242,0.25);
+  }
+  .contact-form button{ width:100%; margin-top:6px; border:none; }
+
+  /* ---------- TOAST ---------- */
+  .toast{
+    position:fixed; left:50%; bottom:32px; transform:translate(-50%,140%);
+    background:var(--plum); color:#fff;
+    padding:14px 24px; border-radius:100px;
+    font-size:0.9rem; font-weight:600;
+    box-shadow:0 20px 40px -12px rgba(46,31,62,0.5);
+    transition:transform .4s cubic-bezier(.2,.8,.2,1);
+    z-index:200;
+    display:flex; align-items:center; gap:10px;
+  }
+  .toast.show{ transform:translate(-50%,0); }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:36px 0 48px;
+    border-top:1px solid var(--border);
+  }
+  .footer-inner{
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:14px;
+    font-size:0.85rem; color:var(--muted);
+  }
+  .footer-links{ display:flex; gap:20px; }
+  .footer-links a:hover{ color:var(--violet-strong); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  /* mobile nav */
+  @media (max-width:760px){
+    .nav-links{
+      position:fixed; top:64px; left:0; right:0;
+      background:var(--surface);
+      flex-direction:column; align-items:flex-start;
+      padding:24px 28px 32px;
+      gap:18px;
+      border-bottom:1px solid var(--border);
+      transform:translateY(-130%);
+      transition:transform .3s ease;
+    }
+    .nav-links.open{ transform:translateY(0); }
+    .nav-toggle{ display:block; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <a href="#" class="brand"><span class="mono">AK</span> Aidana Kazbekova</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
+      <a href="#contact" class="btn btn-outline pill">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="hero">
+  <div class="hero-mesh"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div data-reveal>
+        <div class="eyebrow">SOC Analyst · Cybersecurity Student</div>
+        <h1>Aidana <em>Kazbekova</em></h1>
+        <p class="hero-role">Security Operations Center<span class="sep">·</span>Almaty, Kazakhstan</p>
+        <p class="lede">I monitor security events, triage alerts and investigate incidents using Splunk, Wazuh and the ELK Stack — correlating logs across Windows and Linux, mapping activity to MITRE ATT&amp;CK, and building detection rules that catch real attack techniques.</p>
+        <div class="hero-actions">
+          <a href="#work" class="btn btn-primary">See my work</a>
+          <a href="#contact" class="btn btn-outline">Get in touch</a>
+        </div>
+        <div class="hero-meta">
+          <a href="mailto:s23069338@narxoz.kz" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+            s23069338@narxoz.kz
+          </a>
+          <a href="https://www.linkedin.com/in/aidana-kazbekova-37661b422/" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            LinkedIn
+          </a>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Almaty, Kazakhstan
+          </span>
+        </div>
+      </div>
+      <div class="hero-portrait" data-reveal>
+        <div class="log-stream">
+          [INFO] alert triaged<br>
+          [MATCH] T1059 – scripting<br>
+          [OK] rule validated<br>
+          [INFO] IOC enriched<br>
+          [WARN] anomaly flagged<br>
+          [OK] incident closed
+        </div>
+        <div class="ring"></div>
+        <img src="aidana-portrait.jpg" alt="Portrait of Aidana Kazbekova">
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div data-reveal>
+        <div class="eyebrow">Profile</div>
+        <h2>About</h2>
+      </div>
+      <div data-reveal>
+        <div class="about-copy">
+          <p>Cybersecurity student and SOC Analyst with hands-on experience monitoring security events, triaging alerts, and investigating incidents using Splunk, Wazuh, and the ELK Stack. Skilled at correlating logs across Windows and Linux environments, mapping activity to MITRE ATT&amp;CK, and building custom detection rules that catch real attack techniques.</p>
+          <p>Currently looking to bring this SOC and incident-triage experience to an Analyst L1 (SOC) role.</p>
+        </div>
+        <div class="skills-block">
+          <div class="skills-cat">
+            <h4>Security Operations</h4>
+            <div class="chip-row">
+              <span class="chip">SIEM monitoring &amp; triage</span>
+              <span class="chip">Splunk</span>
+              <span class="chip">Wazuh</span>
+              <span class="chip">IBM QRadar</span>
+              <span class="chip">ELK Stack</span>
+              <span class="chip">EDR</span>
+              <span class="chip">IDS/IPS</span>
+              <span class="chip">Incident classification &amp; escalation</span>
+              <span class="chip">Ticketing</span>
+            </div>
+          </div>
+          <div class="skills-cat">
+            <h4>Frameworks &amp; Standards</h4>
+            <div class="chip-row">
+              <span class="chip">MITRE ATT&amp;CK</span>
+              <span class="chip">OWASP Top 10</span>
+              <span class="chip">ISO/IEC 27001</span>
+            </div>
+          </div>
+          <div class="skills-cat">
+            <h4>Systems &amp; Networking</h4>
+            <div class="chip-row">
+              <span class="chip">Windows Event Logs</span>
+              <span class="chip">Linux (Ubuntu, Kali)</span>
+              <span class="chip">TCP/IP</span>
+              <span class="chip">DNS</span>
+              <span class="chip">DHCP</span>
+              <span class="chip">HTTP</span>
+              <span class="chip">SSH</span>
+              <span class="chip">Nmap</span>
+            </div>
+          </div>
+          <div class="skills-cat">
+            <h4>Tools</h4>
+            <div class="chip-row">
+              <span class="chip">Docker</span>
+              <span class="chip">Git</span>
+              <span class="chip">Postman</span>
+              <span class="chip">REST APIs</span>
+              <span class="chip">Elasticsearch</span>
+              <span class="chip">PostgreSQL</span>
+            </div>
+          </div>
+          <div class="skills-cat">
+            <h4>Certifications</h4>
+            <div class="chip-row">
+              <span class="chip">CCNA — Cisco Networking Academy</span>
+              <span class="chip">Ethical Hacking (Student Level)</span>
+              <span class="chip">ICPC Participant</span>
+              <span class="chip">Coursera — ML with Python &amp; Scikit-learn</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal>Career so far</div>
+    <h2 data-reveal style="font-size:2rem;">Experience &amp; education</h2>
+
+    <div class="timeline">
+      <div class="t-item" data-reveal>
+        <div class="t-dot"></div>
+        <div class="t-head">
+          <h3>SOC Analyst</h3>
+          <span class="t-company">CyberFox SOC — Cybersecurity Internship Program</span>
+          <span class="t-dates">Mar 2026 – May 2026</span>
+        </div>
+        <ul>
+          <li>Monitored and triaged security events in a live SOC environment using Splunk, reviewing event logs daily and escalating confirmed incidents per SOC procedures</li>
+          <li>Built Splunk dashboards used by the SOC team to track alert volume and monitor security events in real time</li>
+          <li>Handled first-line alert triage and supported incident investigations from detection through documentation</li>
+          <li>Evaluated 5 categories of security controls (SIEM, EDR, DLP, IDS/IPS, NGFW) against national cybersecurity regulations</li>
+          <li>Authored analytical reports aligning SOC operations with ISO/IEC 27001</li>
+        </ul>
+      </div>
+
+      <div class="t-item" data-reveal>
+        <div class="t-dot"></div>
+        <div class="t-head">
+          <h3>Junior System Administrator</h3>
+          <span class="t-company">CerebroLAB</span>
+          <span class="t-dates">Sep 2025 – Dec 2025</span>
+        </div>
+        <ul>
+          <li>Maintained Linux- and Windows-based infrastructure in a live production environment</li>
+          <li>Monitored system and application logs to catch errors and anomalous behavior before they affected services</li>
+          <li>Worked with PostgreSQL databases and REST APIs via Postman for internal data workflows</li>
+          <li>Integrated IP cameras and network devices into client infrastructure across multiple deployment sites</li>
+        </ul>
+      </div>
+
+      <div class="t-item" data-reveal>
+        <div class="t-dot"></div>
+        <div class="t-head">
+          <h3>Technical Support Specialist</h3>
+          <span class="t-company">Mechta.kz</span>
+          <span class="t-dates">Jun 2025 – Aug 2025</span>
+        </div>
+        <ul>
+          <li>Provided hardware, software, and network troubleshooting, resolving issues at first contact where possible</li>
+          <li>Installed and configured Windows operating systems and business applications on customer devices</li>
+          <li>Diagnosed and resolved faults on workstations, peripherals, and network connections</li>
+        </ul>
+      </div>
+
+      <div class="t-item" data-reveal>
+        <div class="t-dot"></div>
+        <div class="t-head">
+          <h3>Backend Developer <span style="color:var(--muted); font-weight:600; font-size:0.85em;">(Academic Project)</span></h3>
+          <span class="t-company">BAITC — Blockchain &amp; AI Technology Center</span>
+          <span class="t-dates">May 2026</span>
+        </div>
+        <ul>
+          <li>Built a REST API and integrated it with the Telegram Bot API to power a working student project</li>
+          <li>Implemented server-side business logic and connected the application to a PostgreSQL database</li>
+        </ul>
+      </div>
+
+      <div class="t-item" data-reveal>
+        <div class="t-dot"></div>
+        <div class="t-head">
+          <h3>Bachelor's in Cybersecurity</h3>
+          <span class="t-company">NARXOZ University</span>
+          <span class="t-dates">Expected 2027</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal>Selected work</div>
+    <h2 data-reveal style="font-size:2rem;">Featured projects</h2>
+
+    <div class="work-grid">
+      <div class="work-card glass rose" data-reveal>
+        <span class="tag">SOC Internship</span>
+        <h3>Live SOC Monitoring &amp; Triage</h3>
+        <div class="role">SOC Analyst · CyberFox SOC</div>
+        <div class="outcome">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+          5 categories of security controls evaluated against national cybersecurity regulations
+        </div>
+        <p class="desc">Reviewed event logs daily in Splunk, escalating confirmed incidents and building team-wide dashboards to track alert volume and security events in real time. Authored reports aligning SOC operations with ISO/IEC 27001.</p>
+        <div class="chip-row">
+          <span class="chip">Splunk</span>
+          <span class="chip">Incident Triage</span>
+          <span class="chip">ISO/IEC 27001</span>
+        </div>
+        <a class="view-link" href="https://www.linkedin.com/in/aidana-kazbekova-37661b422/" target="_blank" rel="noopener">
+          View on LinkedIn
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+
+      <div class="work-card glass violet" data-reveal>
+        <span class="tag">Thesis Project</span>
+        <h3>Cloud-Based Threat Intelligence Platform</h3>
+        <div class="role">Real-time security event correlation</div>
+        <div class="outcome">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+          Fully containerized, scalable backend correlating events in real time
+        </div>
+        <p class="desc">Architected a scalable backend on Elasticsearch, PostgreSQL, Redis and REST APIs. Enriched security events with Indicators of Compromise pulled from external Threat Intelligence sources, containerized with Docker to simplify deployment and scaling.</p>
+        <div class="chip-row">
+          <span class="chip">Elasticsearch</span>
+          <span class="chip">Docker</span>
+          <span class="chip">IOC Enrichment</span>
+        </div>
+        <a class="view-link" href="https://www.linkedin.com/in/aidana-kazbekova-37661b422/" target="_blank" rel="noopener">
+          View on LinkedIn
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="other-projects">
+      <div class="op-card glass" data-reveal>
+        <h4>Wazuh SIEM Deployment</h4>
+        <p>Deployed and configured Wazuh for centralized monitoring, onboarding Windows &amp; Linux endpoints and writing 3 custom detection rules covering PowerShell abuse, Defender tampering, and SSH brute-force.</p>
+        <div class="chip-row">
+          <span class="chip">Wazuh</span>
+          <span class="chip">FIM</span>
+        </div>
+      </div>
+      <div class="op-card glass" data-reveal>
+        <h4>SOC Lab — ELK Stack</h4>
+        <p>Multi-VM SOC lab (attacker, target, SIEM) simulating recon, scanning and brute-forcing, with full log analysis and end-to-end incident investigation.</p>
+        <div class="chip-row">
+          <span class="chip">ELK Stack</span>
+          <span class="chip">Log Correlation</span>
+        </div>
+      </div>
+      <div class="op-card glass" data-reveal>
+        <h4>Blue Team Labs</h4>
+        <p>Hands-on SOC challenges on TryHackMe and CyberDefenders — alert triage, log correlation and first-line response against real-world attack scenarios.</p>
+        <div class="chip-row">
+          <span class="chip">TryHackMe</span>
+          <span class="chip">CyberDefenders</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-card glass" data-reveal>
+      <div class="contact-info">
+        <div class="eyebrow">Say hello</div>
+        <h2>Let's talk</h2>
+        <p>Open to Analyst L1 (SOC) roles and conversations about detection engineering, SIEM tooling, and blue-team work. Reach out any way that suits you.</p>
+        <div class="contact-list">
+          <a href="mailto:s23069338@narxoz.kz">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span>
+            s23069338@narxoz.kz
+          </a>
+          <a href="tel:+77051871679">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.79.66 2.64a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.44-1.44a2 2 0 0 1 2.11-.45c.85.32 1.74.54 2.64.66A2 2 0 0 1 22 16.92z"/></svg></span>
+            +7 705 187 1679
+          </a>
+          <a href="https://t.me/literashka" target="_blank" rel="noopener">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span>
+            @literashka
+          </a>
+          <a href="https://www.linkedin.com/in/aidana-kazbekova-37661b422/" target="_blank" rel="noopener">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></span>
+            linkedin.com/in/aidana-kazbekova
+          </a>
+        </div>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <div class="form-field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required>
+        </div>
+        <div class="form-field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@email.com" required>
+        </div>
+        <div class="form-field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="What would you like to talk about?" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>© 2026 Aidana Kazbekova. Almaty, Kazakhstan.</span>
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
+      <a href="https://www.linkedin.com/in/aidana-kazbekova-37661b422/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Opening your email app…</div>
+
+<script>
+  // Nav scroll shadow
+  const nav = document.getElementById('siteNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 8);
+  });
+
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', false);
+  }));
+
+  // Staggered reveal on scroll
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('in'), i * 90);
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Contact form -> opens the visitor's email client with the message prefilled
+  const form = document.getElementById('contactForm');
+  const toast = document.getElementById('toast');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+    const subject = encodeURIComponent(`Portfolio contact from ${name}`);
+    const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
+    window.location.href = `mailto:s23069338@narxoz.kz?subject=${subject}&body=${body}`;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3500);
+  });
+</script>
+
+</body>
+</html>
